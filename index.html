@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>classicardMünchen</title>
+<meta name="claude:search" content="Concept website for an under-30 culture card in Munich, modelled on Berlin's ClassicCard. Visitors browse a calendar of real opera, ballet, theatre, musical and concert performances at twelve Munich venues by week, month or six months, filter by genre, venue or keyword, compare each show's real public ticket price with a discounted under-30 price, save shows and try a demo under-30 booking. Near the bottom, an app section shows an iPhone and a Samsung-style Android phone with the app, and a strip names the twelve venues. Deep purple and pink design with a phone app mock-up and a line drawing of a theatre portico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--deep:#2a0f3d;--night:#1a0826;--pink:#d6336c;--pink2:#ff7fb0;--lav:#e3d3f2;
+--bg:light-dark(#fff,#140920);--soft:light-dark(#f6edfb,#1d0e2c);--card:light-dark(#fff,#221034);
+--ink:light-dark(#1d0d2b,#f5eefb);--mute:light-dark(#5b4a73,#c6b5d9);--line:light-dark(#e7d8f1,#3a2150);--acc:light-dark(#c2255c,#ff8fbb);
+--serif:"DM Serif Display",Georgia,"Times New Roman",serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5vw,52px)}
+h2{font-size:clamp(32px,4.2vw,46px)}
+h3{font-size:24px;line-height:1.15}
+p,ul,ol,dl,dd{margin:0}
+a{color:inherit;text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pink2);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}
+section{padding:76px 0}
+.sec-h{margin-bottom:28px}
+.sec-h p{color:var(--mute);max-width:44em;margin-top:12px;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--pink);color:#fff;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#b8215a}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn.ghost:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.btn.light{background:var(--pink2);color:var(--deep)}
+.btn.light:hover{background:#ffa3c8}
+.btn.sm{min-height:44px;padding:0 18px;font-size:15px}
+.btn.done{background:var(--deep);color:#fff}
+.lnk{font-weight:600}
+.fine{font-size:14px;color:var(--mute);margin-top:12px}
+
+/* notice and header */
+.note{background:var(--night);color:var(--lav);font-size:14px;padding:9px 0}
+.note b{color:var(--pink2);font-weight:600}
+header{position:sticky;top:0;z-index:30;background:var(--deep);color:#fff;border-bottom:1px solid #ffffff1f}
+header .wrap{display:flex;align-items:center;gap:18px;min-height:66px}
+.logo{font-family:var(--serif);font-size:27px;text-decoration:none;white-space:nowrap;line-height:1}
+.logo span{color:var(--pink2);font-style:italic}
+nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 13px;border-radius:999px;text-decoration:none;color:var(--lav);font-weight:500;font-size:15px;white-space:nowrap}
+nav a:hover{background:#ffffff17;color:#fff}
+@media(max-width:820px){html{scroll-padding-top:116px}header .wrap{flex-wrap:wrap;gap:0 10px;padding-top:8px}header .logo{font-size:22px}.hdr-cta{margin-left:auto;padding:0 16px}nav{order:3;width:calc(100% + 16px);margin:0 -8px;padding-bottom:4px}nav a{padding:0 9px;font-size:14px}}
+
+/* hero */
+.hero{background:var(--deep);color:#fff;padding:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding-top:48px;padding-bottom:48px}
+.hero .lead{font-size:18px;color:var(--lav);max-width:33em;margin:20px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hp{margin:0 0 28px;max-width:560px;border-radius:22px;background:#ffffff0d;box-shadow:inset 0 0 0 1px #ffffff2e;padding:6px 20px 14px}
+.hp table{width:100%;border-collapse:collapse}
+.hp th,.hp td{padding:11px 12px 11px 0;text-align:left;border-bottom:1px solid #ffffff1f;vertical-align:middle}
+.hp thead th{white-space:nowrap;padding-top:10px;padding-bottom:8px;font-size:13px;font-weight:600;color:#d9c7ec}
+.hp thead th.u{color:var(--pink2)}
+.hp tbody th{font-weight:600;font-size:16px;line-height:1.25;color:#fff}
+.hp td{color:var(--lav);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hp .u{text-align:right;padding-right:0}
+.hp td.u{font-family:var(--serif);font-size:36px;line-height:1;color:var(--pink2)}
+.hp tbody tr:last-child>*{border-bottom:0}
+.hp-f{margin-top:4px;font-size:14px;color:#d9c7ec}
+.hp-f b{color:#fff;font-weight:700}
+@media(max-width:420px){.hp{padding:4px 14px 12px}.hp tbody th{font-size:15px}.hp td{font-size:15px}.hp td.u{font-size:30px}}
+.stage{position:relative;min-height:600px;display:grid;place-items:center}
+.facade{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{min-height:600px}}
+
+/* phone */
+.phone{position:relative;z-index:1;width:300px;height:590px;border-radius:46px;background:#0d0414;padding:11px;box-shadow:0 34px 70px #0009,0 0 0 2px #ffffff26}
+.screen{height:100%;border-radius:36px;background:var(--bg);color:var(--ink);overflow:clip;display:flex;flex-direction:column}
+.sbar{display:flex;justify-content:space-between;padding:12px 22px 2px;font-size:13px;font-weight:600}
+.app-h{padding:8px 16px 10px}
+.app-h small{color:var(--mute);font-size:13px}
+.app-h h4{font-size:26px;line-height:1.1}
+.app-b{flex:1;min-height:0;overflow:auto;padding:0 12px 12px;display:flex;flex-direction:column;gap:8px}
+.app-b>*{flex:none}
+.app-day{font-size:13px;font-weight:700;color:var(--acc);margin:6px 4px 0}
+.mini{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:16px;background:var(--soft);border:0;cursor:pointer;width:100%;min-height:56px}
+.mini:hover{background:color-mix(in srgb,var(--pink) 14%,var(--soft))}
+.mini .tm{font-weight:700;font-size:14px;color:var(--acc);font-variant-numeric:tabular-nums}
+.mini b{display:block;font-size:14px;line-height:1.25;font-weight:600}
+.mini span span{font-size:13px;color:var(--mute)}
+.mini.tk{grid-template-columns:52px minmax(0,1fr)}
+.mini .qr{width:52px;height:52px;border-radius:6px}
+.app-empty{font-size:14px;color:var(--mute);padding:12px 6px}
+.tabs-app{display:flex;border-top:1px solid var(--line);padding-bottom:8px}
+.tabs-app button{flex:1;background:none;border:0;min-height:48px;font-size:13px;font-weight:500;color:var(--mute);cursor:pointer}
+.tabs-app button[aria-selected=true]{color:var(--acc);font-weight:700}
+
+/* programme */
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.views{display:flex;gap:4px;flex-wrap:wrap;background:var(--soft);padding:5px;border-radius:28px}
+.views button{border:0;background:none;padding:0 18px;min-height:44px;border-radius:999px;font-weight:600;cursor:pointer;color:var(--mute)}
+.views button[aria-pressed=true]{background:light-dark(var(--deep),var(--pink));color:#fff}
+.filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:12px;margin:16px 0 14px}
+.field,select,input[type=date]{min-height:48px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:0 14px;font-size:16px;width:100%}
+.field{display:flex;align-items:center;gap:10px}
+.field input{border:0;background:none;outline:0;min-height:44px;width:100%;font-size:16px}
+.field:focus-within,select:focus,input[type=date]:focus{border-color:var(--pink)}
+.field svg{flex:none;color:var(--mute)}
+input[type=date]{width:auto}
+@media(max-width:640px){.filters{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer;font-weight:500;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.chip:hover{border-color:var(--mute)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip span{font-size:13px;opacity:.75}
+.chip svg{width:16px;height:16px}
+.chip[aria-pressed=true] svg{fill:var(--pink2);stroke:var(--pink2)}
+.months{margin-top:10px}
+.months .chip{min-height:40px;padding:0 14px;font-size:15px}
+.sum{color:var(--mute);margin:22px 0 0;font-size:15px;font-weight:500}
+.status{padding:28px 0;color:var(--mute)}
+.day{margin-top:30px}
+.day h3{display:flex;gap:12px;align-items:baseline;padding-bottom:10px;border-bottom:2px solid var(--ink);font-size:26px}
+.day h3 small{font-family:var(--sans);font-size:14px;font-weight:700;color:var(--acc)}
+.ev{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:6px 18px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.ev .t{font-weight:700;font-size:19px;font-variant-numeric:tabular-nums;padding-top:1px}
+.tba{font-size:13px;font-weight:600;color:var(--mute)}
+.ev h4{font-family:var(--sans);font-size:18px;font-weight:650;line-height:1.3}
+.lnk-t{background:none;border:0;padding:0;text-align:left;cursor:pointer;font:inherit}
+.lnk-t:hover{text-decoration:underline;text-underline-offset:3px}
+.ev .d{color:var(--mute);font-size:15px;margin-top:2px}
+.ev .w{font-size:15px;margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.tag{font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.ev .w a{font-size:14px;color:var(--mute)}
+.act{display:flex;flex-direction:column;align-items:flex-end;gap:10px;text-align:right}
+.price{display:grid;gap:4px;justify-items:end}
+.price .pub{font-size:14px;font-weight:600;color:var(--mute)}
+.price .uu{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px 10px}
+.price .u{display:flex;align-items:baseline;gap:8px}
+.price .u span{font-size:13px;font-weight:700;color:var(--acc)}
+.price .u b{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1}
+.price .lm{font-size:13px;color:var(--mute)}
+.off{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--pink2);color:var(--deep);white-space:nowrap}
+.btns{display:flex;gap:8px;flex:none}
+.icon-btn{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.icon-btn:hover{border-color:var(--pink)}
+.icon-btn svg{width:20px;height:20px}
+.icon-btn[aria-pressed=true]{border-color:var(--pink)}
+.icon-btn[aria-pressed=true] svg{fill:var(--pink);stroke:var(--pink)}
+@media(max-width:640px){.ev{grid-template-columns:54px minmax(0,1fr)}.ev .t{font-size:17px}.act{grid-column:2;flex-direction:row;justify-content:space-between;align-items:center;text-align:left}.price{justify-items:start}.price .uu{justify-content:flex-start}}
+.more{display:flex;justify-content:center;margin-top:30px}
+.empty{margin-top:24px;padding:40px 20px;text-align:center;color:var(--mute);background:var(--soft);border-radius:22px;display:grid;gap:16px;justify-items:center}
+
+/* prices and card */
+.soft{background:var(--soft)}
+.pricing{background:linear-gradient(180deg,var(--soft) 0,var(--soft) 70%,var(--bg) 100%);padding-top:60px}
+.sec-h.c{text-align:center}
+.sec-h.c p{margin-left:auto;margin-right:auto}
+.sec-h p.kick{margin:0 auto 12px;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.cmp-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:940px){.cmp-g{grid-template-columns:minmax(0,1fr);max-width:560px;margin:0 auto}}
+.cmp{background:var(--card);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 0 0 1px var(--line),0 18px 40px #2a0f3d1a}
+.cmp h3{font-size:25px;margin-bottom:4px}
+.cmp-r{display:flex;justify-content:space-between;align-items:center;gap:12px;border-radius:16px;padding:12px 16px}
+.cmp-r>span{font-size:15px;font-weight:600;line-height:1.25}
+.cmp-r small{display:block;font-size:13px;font-weight:500}
+.cmp-r b{font-family:var(--serif);font-weight:400;line-height:1;white-space:nowrap;text-align:right}
+.cmp-r.pub{background:var(--soft);color:var(--mute)}
+.cmp-r.pub b{font-size:27px;color:var(--ink)}
+.cmp-r.u{background:var(--pink);color:#fff;padding:16px}
+.cmp-r.u small{color:#ffe3ee}
+.cmp-r.u b{font-size:60px}
+.cmp .off{align-self:flex-start;font-size:15px;padding:5px 14px}
+.cmp-ex{display:grid;gap:2px;width:100%;text-align:left;padding:11px 14px;border-radius:14px;border:1.5px dashed var(--line);background:transparent;cursor:pointer;min-height:44px}
+.cmp-ex:hover{border-color:var(--pink)}
+.cmp-ex small{font-size:13px;color:var(--mute)}
+.cmp-ex b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmp-ex span{font-size:14px;color:var(--mute)}
+.cmp-ex span em{font-style:normal;font-weight:700;color:var(--acc)}
+.cmp-lm{margin-top:auto;padding-top:4px;font-size:14px;color:var(--mute)}
+.join{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:40px;align-items:center;margin-top:28px;padding:28px;border-radius:28px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.join h3{font-size:30px}
+.join .rules{margin-top:16px}
+.join .cta{margin-top:24px}
+@media(max-width:940px){.join{grid-template-columns:minmax(0,1fr);gap:24px;padding:20px;max-width:560px;margin-left:auto;margin-right:auto}}
+.pricing>.wrap>.fine{text-align:center;max-width:52em;margin:20px auto 0}
+.mcard{aspect-ratio:1.586;border-radius:24px;background:var(--deep);color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-shadow:0 22px 44px #2a0f3d40;max-width:440px}
+.mcard::after{content:"";position:absolute;right:-70px;bottom:-80px;width:230px;height:230px;border-radius:50%;border:30px solid var(--pink)}
+.mcard>*{position:relative;z-index:1}
+.mc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mc-u{font-size:13px;font-weight:700;background:var(--pink2);color:var(--deep);padding:4px 11px;border-radius:999px;white-space:nowrap}
+.mc-mid b{display:block;font-family:var(--serif);font-weight:400;font-size:68px;line-height:1;color:var(--pink2)}
+.mc-mid span{color:var(--lav)}
+.mc-bot{font-size:13px;color:var(--lav)}
+@media(max-width:480px){.mcard{padding:18px}.mcard .logo{font-size:21px}.mc-mid b{font-size:54px}}
+.mcard.small{padding:16px;border-radius:18px;box-shadow:none}
+.mcard.small .logo{font-size:19px}
+.mcard.small .mc-mid b{font-size:44px}
+.mcard.small::after{width:150px;height:150px;border-width:20px;right:-50px;bottom:-56px}
+.rules{list-style:none;padding:0;margin-top:26px;display:grid;gap:12px;font-size:17px}
+.rules li{display:flex;gap:12px}
+.rules li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--pink);margin-top:9px}
+
+/* steps */
+.steps{list-style:none;padding:0;margin-top:34px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.steps li{position:relative;padding-top:40px}
+.steps li::before{content:"";position:absolute;top:6px;left:0;width:20px;height:20px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 7px color-mix(in srgb,var(--pink) 22%,transparent)}
+.steps li::after{content:"";position:absolute;top:15px;left:36px;right:-20px;height:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps h3{margin-bottom:8px}
+.steps p{color:var(--mute)}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr);gap:26px}.steps li{padding:0 0 0 44px}.steps li::before{top:4px}.steps li::after{top:36px;left:9px;right:auto;bottom:-24px;width:2px;height:auto}}
+
+/* venues */
+.venues{background:var(--deep);color:#fff}
+.venues .sec-h p{color:#d9c7ec}
+.vrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) auto;gap:14px 28px;align-items:center;padding:20px 0;border-top:1px solid #ffffff21}
+.vn p,.vb p{color:#d9c7ec;font-size:15px;margin-top:6px}
+.vb b{color:#fff}
+.track{height:12px;border-radius:999px;background:#ffffff1c;overflow:hidden}
+.track i{display:block;height:100%;background:var(--pink2);border-radius:999px}
+.va{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:900px){.vrow{grid-template-columns:minmax(0,1fr)}.va{justify-content:flex-start}}
+
+/* apps */
+.apps-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px 48px;align-items:center}
+@media(max-width:900px){.apps-g{grid-template-columns:minmax(0,1fr)}}
+.apps-lead{font-size:18px;color:var(--mute);margin-top:14px;max-width:32em}
+.stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.store{display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:8px 22px 8px 16px;border-radius:14px;background:var(--ink);color:var(--bg)}
+.store svg{width:24px;height:24px;flex:none}
+.store small{display:block;font-size:12px;line-height:1.25;opacity:.8}
+.store b{display:block;font-size:18px;line-height:1.2;font-weight:600}
+.devices{display:flex;justify-content:center;align-items:flex-start;padding:10px 0 6px}
+.dev{margin:0;display:grid;justify-items:center;gap:14px;flex:none}
+.dev figcaption{font-size:14px;font-weight:600;color:var(--mute);text-align:center}
+.dev-f{position:relative;background:#121016;box-shadow:0 30px 60px #2a0f3d38,inset 0 0 0 2px #3b3442}
+.dev-s{height:100%;background:var(--bg);color:var(--ink);overflow:hidden;display:flex;flex-direction:column}
+.ios{position:relative;z-index:2}
+.ios .dev-f{width:250px;height:514px;border-radius:46px;padding:10px}
+.ios .dev-s{border-radius:37px}
+.ios .dev-f::before{content:"";position:absolute;z-index:3;top:21px;left:50%;width:78px;height:23px;margin-left:-39px;border-radius:999px;background:#000}
+.ios .dev-f::after{content:"";position:absolute;left:-3px;top:118px;width:3px;height:56px;border-radius:3px 0 0 3px;background:#3b3442;box-shadow:0 70px 0 #3b3442}
+.droid{margin-left:-34px;margin-top:46px}
+.droid .dev-f{width:236px;height:500px;border-radius:30px;padding:7px;background:#1c1f26}
+.droid .dev-s{border-radius:24px}
+.droid .dev-f::before{content:"";position:absolute;z-index:3;top:17px;left:50%;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:#000;box-shadow:0 0 0 2px #1c1f26}
+.droid .dev-f::after{content:"";position:absolute;right:-3px;top:108px;width:3px;height:74px;border-radius:0 3px 3px 0;background:#2c303a}
+.dev .sbar{padding:15px 24px 4px;font-size:12px}
+.ios .sbar{padding-top:13px}
+.dev .app-h h4{font-size:24px}
+.dev .app-b{overflow:hidden;gap:7px}
+.dev .mini{cursor:default;grid-template-columns:40px minmax(0,1fr);padding:9px 10px;gap:8px}
+.dev .mini:hover{background:var(--soft)}
+.dev .mini .off{margin-top:4px;font-size:11px;padding:2px 8px;color:var(--deep)}
+.dev .mini .dv-p{display:block;font-size:12px;font-weight:700;color:var(--acc)}
+.dev .mini.tk{grid-template-columns:48px minmax(0,1fr)}
+.dev .mini .qr{width:48px;height:48px}
+.dev .tabs-app span{flex:1;display:grid;place-items:center;min-height:42px;font-size:12px;font-weight:500;color:var(--mute)}
+.dev .tabs-app span.on{color:var(--acc);font-weight:700}
+.dev .mcard.small{margin:0 2px;padding:12px 13px;border-radius:14px}
+.dev .mcard.small .logo{font-size:14px}
+.dev .mcard.small .mc-u{font-size:10px;padding:2px 7px}
+.dev .mcard.small .mc-mid b{font-size:32px}
+.dev .mcard.small .mc-mid span{font-size:12px}
+.dev .mcard.small .mc-bot{font-size:10.5px}
+.dev .mcard.small::after{width:110px;height:110px;border-width:15px;right:-40px;bottom:-46px}
+.dev .app-day{margin-top:4px}
+@media(max-width:600px){.devices{zoom:.74}}
+@media(max-width:400px){.devices{zoom:.66}}
+
+/* venue strip */
+.logos{padding:56px 0 60px;border-top:1px solid var(--line)}
+.logos-k{text-align:center;font-size:clamp(26px,3vw,32px);margin-bottom:26px}
+.lg{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:12px}
+.lg a{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;text-align:center;min-height:100px;padding:14px 12px;border-radius:18px;border:1px solid var(--line);text-decoration:none;color:var(--mute);transition:color .2s,border-color .2s,background-color .2s}
+.lg a:hover{color:var(--ink);border-color:var(--pink);background:var(--soft)}
+.lg small{font-size:13px;font-weight:600;line-height:1.2}
+.lg b{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.1}
+.logos .fine{text-align:center;margin:20px auto 0;max-width:46em}
+@media(max-width:520px){.lg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lg b{font-size:19px}.lg a{min-height:88px}}
+
+/* faq and footer */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;margin-top:10px}
+@media(max-width:760px){.faq{grid-template-columns:minmax(0,1fr)}}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:18px;padding:16px 36px 16px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:24px;line-height:1;color:var(--acc)}
+details[open] summary::after{content:"\2212"}
+details p{color:var(--mute);padding:0 0 18px}
+footer{background:var(--night);color:#d9c7ec;padding:50px 0;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 40px}
+footer .logo{color:#fff}
+footer p+p{margin-top:10px}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* dialog */
+dialog{border:0;border-radius:26px;padding:0;width:min(540px,calc(100vw - 28px));max-height:calc(100dvh - 28px);background:var(--bg);color:var(--ink);box-shadow:0 30px 90px #0008}
+dialog::backdrop{background:#12061cc7}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#ffffff26;color:#fff;font-size:26px;line-height:1;cursor:pointer;z-index:1}
+.x:hover{background:#ffffff40}
+.dlg-h{background:var(--deep);color:#fff;padding:26px 66px 22px 24px}
+.dlg-h p{color:var(--lav);font-size:15px}
+.dlg-h p:first-child{font-weight:600;color:var(--pink2);margin-bottom:8px}
+.dlg-h h3{font-size:32px;margin-bottom:6px}
+.dlg-b{padding:22px 24px 26px;display:grid;gap:16px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.facts dt{font-size:13px;color:var(--mute)}
+.facts dd{font-weight:600}
+@media(max-width:520px){.facts{grid-template-columns:minmax(0,1fr)}}
+.dlg-a{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.opt{border-radius:18px;padding:16px 18px;box-shadow:0 0 0 1px var(--line);display:grid;gap:8px}
+.opt.u{background:var(--soft);box-shadow:0 0 0 2px var(--pink)}
+.opt-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;font-size:15px}
+.opt-p{font-family:var(--serif);font-size:30px;line-height:1.1}
+.opt p:not(.opt-p):not(.fine){font-size:15px;color:var(--mute)}
+.opt .fine{margin-top:0}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:600;cursor:pointer;padding:4px 0}
+.chk input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--pink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:disabled:hover{background:var(--pink)}
+.opt-p small{font-family:var(--sans);font-size:14px;color:var(--mute)}
+.ticket{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center;padding:16px;border-radius:18px;background:var(--soft)}
+.ticket .qr{width:120px;height:120px;border-radius:8px}
+.ticket b{display:block;font-size:18px}
+.ticket span{display:block;color:var(--mute);font-size:15px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="note"><div class="wrap"><b>Concept prototype.</b> Real programmes and public prices from twelve venues, collected on 20 December 2026. The card, under-30 prices and booking are a proposal; no venue is a partner yet.</div></div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">classicard <span>München</span></a>
+    <nav aria-label="Main">
+      <a href="#card">Prices</a>
+      <a href="#programme">What's on</a>
+      <a href="#how">How it works</a>
+      <a href="#venues">Venues</a>
+      <a href="#apps">App</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn light sm hdr-cta" href="#card">Get the card</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Opera, ballet, theatre and concerts in Munich for under 30s</h1>
+      <p class="lead">See the public ticket price of every show at twelve Munich stages, next to what you pay if you are under 30: €12 or less with a €15 card. Every listed performance for the next six months sits in one calendar.</p>
+      <div class="hp">
+        <table>
+          <thead><tr><th scope="col">Ticket</th><th scope="col">Public price</th><th scope="col" class="u">Under 30</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Opera and ballet</th><td data-pp="Opera Ballet">…</td><td class="u">€12</td></tr>
+            <tr><th scope="row">Theatre and musicals</th><td data-pp="Theatre Musical">…</td><td class="u">€10</td></tr>
+            <tr><th scope="row">Concerts</th><td data-pp="Concert">…</td><td class="u">€8</td></tr>
+          </tbody>
+        </table>
+        <p class="hp-f"><b id="st-n">1,174</b> shows at 12 venues. Under 30s typically save <b id="st-off">74%</b>.</p>
+      </div>
+      <div class="cta">
+        <a class="btn" href="#programme">See what's on this week</a>
+        <a class="btn ghost" href="#card">Compare prices</a>
+      </div>
+    </div>
+    <div class="stage">
+      <svg class="facade" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <g fill="none" stroke="#ff7fb0" stroke-width="2" opacity=".5">
+          <path d="M150 150 300 72 450 150Z M178 142 300 88 422 142"/>
+          <rect x="138" y="150" width="324" height="40"/>
+          <path d="M36 252 300 166 564 252Z M80 243 300 181 520 243"/>
+          <rect x="36" y="252" width="528" height="34"/><path d="M36 264H564"/>
+          <path d="M57 298v190M83 298v190M123 298v190M149 298v190M188 298v190M214 298v190M254 298v190M280 298v190M320 298v190M346 298v190M386 298v190M412 298v190M451 298v190M477 298v190M517 298v190M543 298v190"/>
+          <path d="M52 286h36v12H52zM118 286h36v12h-36zM183 286h36v12h-36zM249 286h36v12h-36zM315 286h36v12h-36zM381 286h36v12h-36zM446 286h36v12h-36zM512 286h36v12h-36z"/>
+          <path d="M52 488h36v10H52zM118 488h36v10h-36zM183 488h36v10h-36zM249 488h36v10h-36zM315 488h36v10h-36zM381 488h36v10h-36zM446 488h36v10h-36zM512 488h36v10h-36z"/>
+          <path d="M20 498H580M4 516H596M-12 534H612"/>
+        </g>
+        <g fill="#d6336c" opacity=".3"><path d="M95 488v-62a14 14 0 0 1 28 0v62zM477 488v-62a14 14 0 0 1 28 0v62z"/></g>
+        <text fill="#e3d3f2" font-size="14" font-family="Inter,system-ui,sans-serif"><tspan x="20" y="566">Nationaltheater,</tspan><tspan x="20" y="584">Max-Joseph-Platz</tspan></text>
+      </svg>
+      <div class="phone" role="region" aria-label="App preview">
+        <div class="screen">
+          <div class="sbar"><span id="clock">19:30</span><span>5G</span></div>
+          <div class="app-h"><small>classicard München</small><h4 id="app-title">Tonight in Munich</h4></div>
+          <div class="app-b" id="app-b"><p class="app-empty">Loading the programme…</p></div>
+          <div class="tabs-app" role="tablist" aria-label="App sections">
+            <button role="tab" aria-selected="true" data-p="discover">Discover</button>
+            <button role="tab" aria-selected="false" data-p="tickets">Tickets <span id="tcount"></span></button>
+            <button role="tab" aria-selected="false" data-p="card">My card</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="card" class="pricing" aria-labelledby="card-h">
+  <div class="wrap">
+    <div class="sec-h c">
+      <p class="kick">Same show, same stage</p>
+      <h2 id="card-h">Public price or under-30 price</h2>
+      <p>Anyone can buy a public ticket from the venue. If you are under 30, the €15 card gets you a seat at the same shows for €12 or less.</p>
+    </div>
+    <div class="cmp-g">
+      <article class="cmp" data-grp="Opera Ballet">
+        <h3>Opera, operetta and ballet</h3>
+        <div class="cmp-r pub"><span>Public price<small>typical range</small></span><b data-pp="Opera Ballet">…</b></div>
+        <div class="cmp-r u"><span>Under 30<small>with the card</small></span><b>€12</b></div>
+        <span class="off" data-off hidden></span>
+        <button class="cmp-ex" data-ex hidden></button>
+        <p class="cmp-lm">Last 2 hours before curtain: €10</p>
+      </article>
+      <article class="cmp" data-grp="Theatre Musical">
+        <h3>Theatre and musicals</h3>
+        <div class="cmp-r pub"><span>Public price<small>typical range</small></span><b data-pp="Theatre Musical">…</b></div>
+        <div class="cmp-r u"><span>Under 30<small>with the card</small></span><b>€10</b></div>
+        <span class="off" data-off hidden></span>
+        <button class="cmp-ex" data-ex hidden></button>
+        <p class="cmp-lm">Last 2 hours before curtain: €8</p>
+      </article>
+      <article class="cmp" data-grp="Concert">
+        <h3>Concerts</h3>
+        <div class="cmp-r pub"><span>Public price<small>typical range</small></span><b data-pp="Concert">…</b></div>
+        <div class="cmp-r u"><span>Under 30<small>with the card</small></span><b>€8</b></div>
+        <span class="off" data-off hidden></span>
+        <button class="cmp-ex" data-ex hidden></button>
+        <p class="cmp-lm">Last 2 hours before curtain: €6</p>
+      </article>
+    </div>
+    <div class="join">
+      <div class="mcard" role="img" aria-label="Sample membership card: classicard München, under 30, €15 a year">
+        <div class="mc-top"><span class="logo">classicard <span>München</span></span><span class="mc-u">Under 30</span></div>
+        <div class="mc-mid"><b>€15</b><span>for 12 months</span></div>
+        <div class="mc-bot">Valid for a year from the day you join</div>
+      </div>
+      <div>
+        <h3>One card, all twelve stages</h3>
+        <ul class="rules">
+          <li>For anyone under 30 with a photo ID</li>
+          <li>One ticket per card for each performance, up to six months ahead</li>
+          <li>Free cancellation up to 24 hours before</li>
+          <li>Best seat still free in the categories the venue releases</li>
+        </ul>
+        <div class="cta"><a class="btn" href="#programme">Find a show</a></div>
+      </div>
+    </div>
+    <p class="fine">Proposed under-30 prices for this concept. If half the top public price of a show is lower, you pay that instead, and free shows stay free. Savings are worked out against the top public price. The typical public range is the middle of the cheapest and dearest seats across the shows listed here.</p>
+  </div>
+</section>
+
+<section id="programme">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>What's on</h2>
+      <p>Every listed performance at twelve Munich venues, with its public price and your under-30 price. Pick this week, this month or the whole season ahead.</p>
+    </div>
+    <div class="bar">
+      <div class="views" role="group" aria-label="Time range">
+        <button data-view="week" aria-pressed="true">This week</button>
+        <button data-view="month" aria-pressed="false">This month</button>
+        <button data-view="all" aria-pressed="false">Next 6 months</button>
+        <button data-view="day" aria-pressed="false">Pick a date</button>
+      </div>
+      <input type="date" id="day" aria-label="Date" min="2026-12-20" max="2027-06-30" hidden>
+    </div>
+    <div class="filters">
+      <label class="field"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search a title, composer or venue" autocomplete="off" aria-label="Search"></label>
+      <select id="venue" aria-label="Venue"><option value="all">All venues</option></select>
+    </div>
+    <div class="chips" role="group" aria-label="Genre">
+      <button class="chip" data-g="all" aria-pressed="true">All</button>
+      <button class="chip" data-g="Opera" aria-pressed="false">Opera &amp; operetta</button>
+      <button class="chip" data-g="Ballet" aria-pressed="false">Ballet &amp; dance</button>
+      <button class="chip" data-g="Theatre" aria-pressed="false">Theatre</button>
+      <button class="chip" data-g="Musical" aria-pressed="false">Musicals</button>
+      <button class="chip" data-g="Concert" aria-pressed="false">Concerts</button>
+      <button class="chip" id="savedOnly" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20.5s-7.2-4.4-9.3-8.6C1.2 8.8 3.1 5 6.6 5c2.1 0 3.8 1.2 4.6 2.8h1.6C13.6 6.2 15.3 5 17.4 5c3.5 0 5.4 3.8 3.9 6.9-2.1 4.2-9.3 8.6-9.3 8.6z"/></svg>Saved <span id="scount">0</span></button>
+    </div>
+    <div class="chips months" id="months" role="group" aria-label="Month" hidden></div>
+    <p class="sum" id="sum" aria-live="polite"></p>
+    <p class="status" id="status">Loading the programme…</p>
+    <div id="list"></div>
+    <div class="more"><button class="btn ghost" id="more" hidden>Show more</button></div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>Get the card</h3><p>Join online for €15 and show your ID once at any box office.</p></li>
+      <li><h3>Find a show</h3><p>Browse this week, this month or the next six months across twelve venues.</p></li>
+      <li><h3>Book at your price</h3><p>Every show lists the public price next to yours. Two hours before curtain, the seats left get €2 cheaper.</p></li>
+      <li><h3>Show your phone</h3><p>Your ticket sits in the app as a code. Bring your ID to the door.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="venues" class="venues">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Twelve stages, one calendar</h2>
+      <p>The venues we would like to bring on board, with how much of each programme is listed here so far.</p>
+    </div>
+    <div id="vlist"></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div class="faq">
+      <div>
+        <details><summary>Who can get the card?</summary><p>Anyone under 30 with a photo ID. If you turn 30 while your card is valid, it keeps working until it runs out.</p></details>
+        <details><summary>What does it cost?</summary><p>€15 for 12 months. A ticket then costs at most €12 for opera and ballet, €10 for theatre and musicals and €8 for concerts. If half the show's top public price is lower, you pay that. In the last two hours before a show it's €2 less.</p></details>
+        <details><summary>Where do the public prices come from?</summary><p>From each venue's own schedule, ticket shop or price list, checked on 20 December 2026. If a date isn't on sale yet, we show the price of other dates of the same production. Some venues don't publish prices online, so for those shows check the venue page.</p></details>
+        <details><summary>How many tickets can I book?</summary><p>One ticket per card for each performance, for as many performances as you like. Friends under 30 need their own card.</p></details>
+      </div>
+      <div>
+        <details><summary>Which seats do I get?</summary><p>Each venue decides how many seats it releases to card holders and in which categories. You get the best one still free when you book.</p></details>
+        <details><summary>Can I cancel?</summary><p>Yes, for free up to 24 hours before the show. After that the ticket stays yours.</p></details>
+        <details><summary>Is this live?</summary><p>Not yet. This is a concept. The listings come from each venue's official website or ticket shop, checked on 20 December 2026, and some later months are still incomplete. Always check the venue's own page before you go.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="apps" class="soft">
+  <div class="wrap apps-g">
+    <div>
+      <h2>The app for iPhone and Android</h2>
+      <p class="apps-lead">Tonight's shows, your tickets and your card in your pocket. Book an under-30 seat in a few taps and show the code at the door.</p>
+      <ul class="rules">
+        <li>Every show with its public price next to yours</li>
+        <li>Your tickets as a code on your phone</li>
+        <li>Your membership card always with you</li>
+      </ul>
+      <div class="stores">
+        <span class="store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><span><small>Coming soon to the</small><b>App Store</b></span></span>
+        <span class="store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><span><small>Coming soon to</small><b>Google Play</b></span></span>
+      </div>
+      <p class="fine">The apps are being built and aren't in the stores yet.</p>
+    </div>
+    <div class="devices" aria-hidden="true">
+      <figure class="dev ios">
+        <div class="dev-f"><div class="dev-s">
+          <div class="sbar"><span class="dv-clock">19:30</span><span>5G</span></div>
+          <div class="app-h"><small>classicard München</small><h4 id="dv-title">Tonight in Munich</h4></div>
+          <div class="app-b" id="dv-list"></div>
+          <div class="tabs-app"><span class="on">Discover</span><span>Tickets</span><span>My card</span></div>
+        </div></div>
+        <figcaption>iPhone</figcaption>
+      </figure>
+      <figure class="dev droid">
+        <div class="dev-f"><div class="dev-s">
+          <div class="sbar"><span class="dv-clock">19:30</span><span>5G</span></div>
+          <div class="app-h"><small>classicard München</small><h4>My card</h4></div>
+          <div class="app-b" id="dv-card"></div>
+          <div class="tabs-app"><span>Discover</span><span>Tickets</span><span class="on">My card</span></div>
+        </div></div>
+        <figcaption>Samsung Galaxy and other Android phones</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="logos" aria-labelledby="logos-h">
+  <div class="wrap">
+    <h2 class="logos-k" id="logos-h">Programmes from twelve Munich stages</h2>
+    <ul class="lg" lang="de">
+      <li><a href="https://www.staatsoper.de/en/schedule" target="_blank" rel="noopener"><small>Bayerische</small><b>Staats&shy;oper</b></a></li>
+      <li><a href="https://www.staatsoper.de/en/schedule" target="_blank" rel="noopener"><small>Bayerisches</small><b>Staats&shy;ballett</b></a></li>
+      <li><a href="https://www.residenztheater.de/en/schedule" target="_blank" rel="noopener"><small>Bayerisches Staatsschauspiel</small><b>Residenz&shy;theater</b></a></li>
+      <li><a href="https://www.gaertnerplatztheater.de/de/spielplan/index.html" target="_blank" rel="noopener"><small>Staatstheater am</small><b>Gärtner&shy;platz</b></a></li>
+      <li><a href="https://www.muenchner-kammerspiele.de/simple/programm/" target="_blank" rel="noopener"><small>Münchner</small><b>Kammer&shy;spiele</b></a></li>
+      <li><a href="https://www.muenchner-volkstheater.de/programm/spielplan" target="_blank" rel="noopener"><small>Münchner</small><b>Volks&shy;theater</b></a></li>
+      <li><a href="https://www.deutsches-theater.de/en/programme/" target="_blank" rel="noopener"><small>Deutsches</small><b>Theater</b></a></li>
+      <li><a href="https://www.mphil.de/en/calendar" target="_blank" rel="noopener"><small>Münchner</small><b>Phil&shy;harmoniker</b></a></li>
+      <li><a href="https://www.brso.de/konzerte/" target="_blank" rel="noopener"><small>BR</small><b>Symphonie&shy;orchester</b></a></li>
+      <li><a href="https://www.m-k-o.eu/programm/alle-veranstaltungen/" target="_blank" rel="noopener"><small>Münchener</small><b>Kammer&shy;orchester</b></a></li>
+      <li><a href="https://www.muenchner-symphoniker.de/events" target="_blank" rel="noopener"><small>Münchner</small><b>Sym&shy;phoniker</b></a></li>
+      <li><a href="https://theaterakademie.de/de/theater/programm" target="_blank" rel="noopener"><b>Prinz&shy;regenten&shy;theater</b></a></li>
+    </ul>
+    <p class="fine">We list each venue's programme and prices from its public website. No venue is a partner yet. Their logos will appear here once they join.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a class="logo" href="#top">classicard <span>München</span></a></div>
+    <div>
+      <p>classicard München is a concept prototype. It is not affiliated with ClassicCard Berlin or with any venue listed here.</p>
+      <p>Programmes and public prices were collected from the venues' official websites and ticket shops on 20 December 2026 and may have changed since. Each performance links to the venue's own page.</p>
+    </div>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <button class="x" id="dlg-x" aria-label="Close">×</button>
+  <div id="dlg-c"></div>
+</dialog>
+
+<!-- events.js holds the same listings as events.json, so the page also works when opened straight from disk. -->
+<script src="events.js"></script>
+<script>
+{
+const FROM='2026-12-20',TO='2027-06-30';
+const VENUES={
+  bso:{n:'Bayerische Staatsoper',a:'Nationaltheater, Max-Joseph-Platz',g:'Opera and concerts',s:'https://www.staatsoper.de/en/schedule',note:'Checked against the live schedule.'},
+  ballet:{n:'Bayerisches Staatsballett',a:'Nationaltheater',g:'Ballet',s:'https://www.staatsoper.de/en/schedule',note:'Checked against the live schedule.'},
+  resi:{n:'Residenztheater',a:'Max-Joseph-Platz',g:'Theatre',s:'https://www.residenztheater.de/en/schedule',note:'Complete to February; March to June only partly published so far.'},
+  gpt:{n:'Gärtnerplatztheater',a:'Gärtnerplatz',g:'Opera, operetta, musicals and dance',s:'https://www.gaertnerplatztheater.de/de/spielplan/index.html',note:'From January taken from the subscription calendar, so some repertoire shows are missing.'},
+  mk:{n:'Münchner Kammerspiele',a:'Maximilianstraße',g:'Theatre, dance and concerts',s:'https://www.muenchner-kammerspiele.de/simple/programm/',note:'Times from May on are still to be confirmed.'},
+  vt:{n:'Münchner Volkstheater',a:'Schlachthofviertel',g:'Theatre',s:'https://www.muenchner-volkstheater.de/programm/spielplan',note:'Full season listed.'},
+  dt:{n:'Deutsches Theater',a:'Schwanthalerstraße',g:'Musicals, shows and concerts',s:'https://www.deutsches-theater.de/en/programme/',note:'From the venue\u2019s ticket shop; balls, talks and children\u2019s shows left out.'},
+  mphil:{n:'Münchner Philharmoniker',a:'Isarphilharmonie',g:'Concerts',s:'https://www.mphil.de/en/calendar',note:'From late January taken from the season brochure; some halls to be confirmed.'},
+  brso:{n:'BR Symphonieorchester',a:'Isarphilharmonie and Herkulessaal',g:'Concerts',s:'https://www.brso.de/konzerte/',note:'Taken from the 2026/27 season brochure.'},
+  mko:{n:'Münchener Kammerorchester',a:'Prinzregententheater and around town',g:'Concerts',s:'https://www.m-k-o.eu/programm/alle-veranstaltungen/',note:'Full season listed.'},
+  msy:{n:'Münchner Symphoniker',a:'Herkulessaal and Prinzregententheater',g:'Concerts',s:'https://www.muenchner-symphoniker.de/events',note:'Full season listed.'},
+  prt:{n:'Prinzregententheater',a:'Bogenhausen',g:'Theatre, opera, musicals and dance',s:'https://theaterakademie.de/de/theater/programm',note:'Theaterakademie August Everding and guest shows.'}
+};
+const GEN={Opera:'Opera & operetta',Ballet:'Ballet & dance',Theatre:'Theatre',Musical:'Musical',Concert:'Concert'};
+const P={Opera:12,Ballet:12,Theatre:10,Musical:10,Concert:8};
+const SRC={s:'Public price for this performance, from the venue\u2019s own schedule or ticket shop.',p:'This date is not on sale yet. The price is from other dates of the same production.',l:'From the venue\u2019s published price list for this stage or series.'};
+const eur=n=>'€'+(Number.isInteger(n)?n:n.toFixed(2));
+// Under-30 price: the fixed price for the genre, or half the top public price if that is lower.
+const u30=e=>{if(e.hi===0)return 0;const ref=e.hi??e.lo;if(ref==null)return P[e.g];return Math.min(P[e.g],Math.max(3,Math.floor(ref/2)),ref)};
+const pct=(e,p)=>{const ref=e.hi??e.lo;return ref&&p<ref?Math.round((1-p/ref)*100):0};
+const saving=(e,p)=>{const x=pct(e,p);return !x?'':e.hi==null?`At least ${x}% off`:e.lo===e.hi?`${x}% off`:`Up to ${x}% off`};
+const pubShort=e=>e.hi===0?'Free entry':e.lo==null?'Public: see venue':e.hi==null?'Public from '+eur(e.lo):e.lo===e.hi?'Public '+eur(e.lo):'Public '+eur(e.lo)+' to '+eur(e.hi);
+const pubLong=e=>e.lo==null?'Not listed yet':e.hi==null?'From '+eur(e.lo):e.lo===e.hi?eur(e.lo):eur(e.lo)+' to '+eur(e.hi);
+
+const HEART='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20.5s-7.2-4.4-9.3-8.6C1.2 8.8 3.1 5 6.6 5c2.1 0 3.8 1.2 4.6 2.8h1.6C13.6 6.2 15.3 5 17.4 5c3.5 0 5.4 3.8 3.9 6.9-2.1 4.2-9.3 8.6-9.3 8.6z"/></svg>';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const add=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return iso(d)};
+const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const MUC=(()=>{const n=new Date();try{const q=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(n).map(x=>[x.type,x.value]));return{d:q.year+'-'+q.month+'-'+q.day,m:(+q.hour%24)*60+ +q.minute}}catch(e){return{d:iso(n),m:n.getHours()*60+n.getMinutes()}}})();
+const TODAY=MUC.d,NOWM=MUC.m;
+const PAST=TODAY>TO,T0=(PAST||TODAY<FROM)?FROM:TODAY;
+const fDay=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long'});
+const fShort=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short'});
+const fWk=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const fMon=new Intl.DateTimeFormat('en-GB',{month:'short'});
+const fMonL=new Intl.DateTimeFormat('en-GB',{month:'long',year:'numeric'});
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const mins=t=>+t.slice(0,2)*60+ +t.slice(3,5);
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let saved=new Set(store.get('cm.saved',[])),tickets=store.get('cm.tickets',[]),u30ok=store.get('cm.u30ok',false)===true;
+if(!Array.isArray(tickets))tickets=[];
+let EV=[],ptab='discover';
+const K=new Map();
+let S={view:'week',day:T0,genre:'all',venue:'all',q:'',saved:false,month:'',limit:60};
+
+const started=e=>e.d===TODAY&&e.t&&mins(e.t)<NOWM-15;
+const avail=e=>{
+  const n=diff(TODAY,e.d),u=u30(e);
+  if(n<0)return{s:'past',p:u};
+  if(e.hi===0)return{s:'free',p:0};
+  if(n===0&&e.t&&mins(e.t)-NOWM<=120)return{s:'last',p:u>=8?u-2:u};
+  return{s:'open',p:u};
+};
+const range=()=>S.view==='week'?[T0,add(T0,6)]:S.view==='month'?[T0,add(T0,29)]:S.view==='day'?[S.day,S.day]:[T0,TO];
+function list(noMonth){
+  const[a,b]=range(),q=norm(S.q).trim().split(/\s+/).filter(Boolean);
+  return EV.filter(e=>e.d>=a&&e.d<=b&&(noMonth||S.view!=='all'||!S.month||e.d.startsWith(S.month))&&(S.genre==='all'||e.g===S.genre)&&(S.venue==='all'||e.v===S.venue)&&(!S.saved||saved.has(e.k))&&q.every(w=>e.s.includes(w))&&!started(e));
+}
+function qr(seed){
+  let h=2166136261;for(const c of seed){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}
+  const rnd=()=>{h^=h<<13;h>>>=0;h^=h>>>17;h^=h<<5;h>>>=0;return h/4294967296};
+  const N=25,F=[[0,0],[N-7,0],[0,N-7]];let d='';
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+    const f=F.find(([fx,fy])=>x>=fx-1&&x<=fx+7&&y>=fy-1&&y<=fy+7);let on;
+    if(f){const u=x-f[0],v=y-f[1];on=u>=0&&u<=6&&v>=0&&v<=6&&(u===0||u===6||v===0||v===6||(u>=2&&u<=4&&v>=2&&v<=4))}else on=rnd()<.47;
+    if(on)d+=`M${x} ${y}h1v1h-1z`}
+  return `<svg class="qr" viewBox="-2 -2 ${N+4} ${N+4}" aria-hidden="true"><rect x="-2" y="-2" width="${N+4}" height="${N+4}" fill="#fff"/><path d="${d}" fill="#1d0d2b"/></svg>`;
+}
+function row(e){
+  const V=VENUES[e.v],a=avail(e),on=saved.has(e.k),bk=tickets.includes(e.k),k=esc(e.k);
+  const off=a.s==='free'||a.s==='past'?'':saving(e,a.p);
+  const price=a.s==='free'?`<p class="u"><b>Free</b></p><p class="pub">Free entry for everyone</p>`:`<p class="pub">${esc(pubShort(e))}</p><div class="uu"><p class="u"><span>Under 30</span><b>€${a.p}</b></p>${off?`<span class="off">${esc(off)}</span>`:''}</div>${a.s==='last'?'<p class="lm">Last-minute price</p>':''}`;
+  const btn=bk?`<button class="btn sm done" data-open="${k}">Booked</button>`:(a.s==='free'||a.s==='past')?`<button class="btn sm ghost" data-open="${k}">Details</button>`:`<button class="btn sm" data-open="${k}">Book</button>`;
+  const where=esc(V.n)+(e.st&&e.st!==V.n?' · '+esc(e.st):'');
+  return `<article class="ev"><div class="t">${e.t?esc(e.t):'<span class="tba">Time tba</span>'}</div><div><h4><button class="lnk-t" data-open="${k}">${esc(e.ti)}</button></h4>${e.de?`<p class="d">${esc(e.de)}</p>`:''}<p class="w"><span>${where}</span><span class="tag">${esc(GEN[e.g])}</span><a href="${esc(e.u||V.s)}" target="_blank" rel="noopener">Venue page ↗</a></p></div><div class="act"><div class="price">${price}</div><div class="btns"><button class="icon-btn" data-save="${k}" aria-pressed="${on}" aria-label="${on?'Remove from saved':'Save'}">${HEART}</button>${btn}</div></div></article>`;
+}
+function months(){
+  const box=$('#months');
+  if(S.view!=='all'){box.hidden=true;return}
+  box.hidden=false;
+  const c={};list(true).forEach(e=>{const m=e.d.slice(0,7);c[m]=(c[m]||0)+1});
+  const ms=[];for(let m=T0.slice(0,7);m<=TO.slice(0,7);m=add(m+'-01',32).slice(0,7))ms.push(m);
+  box.innerHTML=`<button class="chip" data-m="" aria-pressed="${!S.month}">All months</button>`+ms.map(m=>`<button class="chip" data-m="${m}" aria-pressed="${S.month===m}">${esc(fMon.format(pd(m+'-01')))} <span>${c[m]||0}</span></button>`).join('');
+}
+function render(){
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===S.view));
+  document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===S.genre));
+  $('#savedOnly').setAttribute('aria-pressed',S.saved);$('#scount').textContent=saved.size;
+  $('#venue').value=S.venue;if($('#q').value!==S.q)$('#q').value=S.q;
+  const di=$('#day');di.hidden=S.view!=='day';di.value=S.day;
+  const L=list(),[a,b]=range();
+  $('#sum').textContent=`${L.length.toLocaleString('en-GB')} ${L.length===1?'performance':'performances'} · ${S.view==='all'&&S.month?fMonL.format(pd(S.month+'-01')):a===b?fDay.format(pd(a)):fShort.format(pd(a))+' to '+fShort.format(pd(b))}${PAST?' · these dates have passed':''}`;
+  months();
+  let h='',cur='';
+  for(const e of L.slice(0,S.limit)){
+    if(e.d!==cur){if(cur)h+='</div>';cur=e.d;const n=diff(TODAY,e.d);h+=`<div class="day"><h3>${esc(fDay.format(pd(e.d)))}${n===0?' <small>Today</small>':n===1?' <small>Tomorrow</small>':''}</h3>`}
+    h+=row(e);
+  }
+  if(cur)h+='</div>';
+  $('#list').innerHTML=h||'<div class="empty"><p>No performances match these filters.</p><button class="btn ghost" id="reset">Clear filters</button></div>';
+  const left=L.length-S.limit,m=$('#more');m.hidden=left<=0;m.textContent=`Show ${Math.min(60,left)} more (${left} left)`;
+}
+function phone(){
+  const b=$('#app-b'),t=$('#app-title');
+  document.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-selected',x.dataset.p===ptab));
+  $('#tcount').textContent=tickets.length?`(${tickets.length})`:'';
+  if(ptab==='discover'){
+    const up=EV.filter(e=>e.d>=T0&&!started(e)).slice(0,8);
+    t.textContent=up[0]&&up[0].d===TODAY?(NOWM>=960?'Tonight in Munich':'Today in Munich'):'Coming up';
+    let cur='',h='';
+    for(const e of up){
+      if(e.d!==cur){cur=e.d;const n=diff(TODAY,e.d);h+=`<p class="app-day">${n===0?'Today':n===1?'Tomorrow':esc(fWk.format(pd(e.d)))}</p>`}
+      h+=`<button class="mini" data-open="${esc(e.k)}"><span class="tm">${e.t?esc(e.t):'tba'}</span><span><b>${esc(e.ti)}</b><span>${esc(VENUES[e.v].n)} · ${e.hi===0?'free':'€'+avail(e).p+' under 30'}</span></span></button>`;
+    }
+    b.innerHTML=h||'<p class="app-empty">No more performances listed.</p>';
+  }else if(ptab==='tickets'){
+    t.textContent='My tickets';
+    const my=tickets.map(k=>K.get(k)).filter(Boolean).sort((x,y)=>(x.d+x.t).localeCompare(y.d+y.t));
+    b.innerHTML=my.length?my.map(e=>`<button class="mini tk" data-open="${esc(e.k)}">${qr(e.k)}<span><b>${esc(e.ti)}</b><span>${esc(fWk.format(pd(e.d)))}${e.t?' · '+esc(e.t):''}</span></span></button>`).join(''):'<p class="app-empty">No tickets yet. Pick a show in the programme and tap Book.</p>';
+  }else{
+    t.textContent='My card';
+    b.innerHTML=`<div class="mcard small"><div class="mc-top"><span class="logo">classicard <span>München</span></span><span class="mc-u">Under 30</span></div><div class="mc-mid"><b>Demo</b><span>valid to ${esc(fShort.format(pd(add(T0,365))))} ${pd(add(T0,365)).getFullYear()}</span></div><div class="mc-bot">${tickets.length} ${tickets.length===1?'ticket':'tickets'} booked</div></div><p class="app-empty">A sample card. With the real one you show this screen and your ID at the door.</p>`;
+  }
+}
+function venues(){
+  const c={},th={},pr={};EV.forEach(e=>{c[e.v]=(c[e.v]||0)+1;if(e.lo!=null)pr[e.v]=(pr[e.v]||0)+1;if(!th[e.v]||e.d>th[e.v])th[e.v]=e.d});
+  const max=Math.max(1,...Object.values(c));
+  $('#vlist').innerHTML=Object.keys(VENUES).sort((x,y)=>(c[y]||0)-(c[x]||0)).map(id=>{const V=VENUES[id],n=c[id]||0;
+    return `<div class="vrow"><div class="vn"><h3>${esc(V.n)}</h3><p>${esc(V.a)} · ${esc(V.g)}</p></div><div class="vb"><div class="track"><i style="width:${(n/max*100).toFixed(1)}%"></i></div><p><b>${n} performances</b>${th[id]?' listed, the last on '+esc(fShort.format(pd(th[id]))):' listed'}. ${esc(V.note)} ${pr[id]?(pr[id]===n?'Public prices for all of them.':`Public prices for ${pr[id]} of them.`):'No public prices listed here yet.'}</p></div><div class="va"><button class="btn sm light" data-venue="${id}">Show programme</button><a class="lnk" href="${esc(V.s)}" target="_blank" rel="noopener">Venue site ↗</a></div></div>`}).join('');
+}
+function devices(){
+  const up=EV.filter(e=>e.d>=T0&&!started(e)&&e.hi!==0);
+  const pick=up.filter(e=>e.lo!=null&&pct(e,u30(e))>=60).slice(0,3);
+  let cur='',h='';
+  for(const e of pick){
+    if(e.d!==cur){cur=e.d;const n=diff(TODAY,e.d);h+=`<p class="app-day">${n===0?'Today':n===1?'Tomorrow':esc(fWk.format(pd(e.d)))}</p>`}
+    const a=avail(e),off=saving(e,a.p);
+    h+=`<div class="mini"><span class="tm">${e.t?esc(e.t):'tba'}</span><span><b>${esc(e.ti)}</b><span>${esc(VENUES[e.v].n)}</span><span class="dv-p">€${a.p} under 30</span>${off?`<span class="off">${esc(off)}</span>`:''}</span></div>`;
+  }
+  $('#dv-list').innerHTML=h;
+  $('#dv-title').textContent=pick[0]&&pick[0].d===TODAY?(NOWM>=960?'Tonight in Munich':'Today in Munich'):'Coming up';
+  const tk=up.find(e=>e.lo!=null&&e.d>add(T0,1))||up[0],tk2=tk&&up.find(e=>e.lo!=null&&e.d>add(tk.d,4)&&e.v!==tk.v);
+  const tkt=e=>`<div class="mini tk">${qr('sample|'+e.k)}<span><b>${esc(e.ti)}</b><span>${esc(fWk.format(pd(e.d)))}${e.t?' · '+esc(e.t):''}</span></span></div>`;
+  $('#dv-card').innerHTML=`<div class="mcard small"><div class="mc-top"><span class="logo">classicard <span>München</span></span><span class="mc-u">Under 30</span></div><div class="mc-mid"><b>€15</b><span>a year</span></div><div class="mc-bot">Show this and your ID at the door</div></div>`+(tk?`<p class="app-day">My tickets</p>${tkt(tk)}${tk2?tkt(tk2):''}`:'');
+  document.querySelectorAll('.dv-clock').forEach(x=>x.textContent=$('#clock').textContent);
+}
+const dlg=$('#dlg');
+function openEv(e){
+  const V=VENUES[e.v],a=avail(e),bk=tickets.includes(e.k),url=esc(e.u||V.s);
+  const link=`<a class="lnk" href="${url}" target="_blank" rel="noopener">Venue page ↗</a>`;
+  let body;
+  if(bk)body=`<div class="ticket">${qr(e.k)}<div><b>Demo ticket</b><span>${esc(fWk.format(pd(e.d)))}${e.t?' · '+esc(e.t):''}</span><span>Not valid for entry</span></div></div><div class="dlg-a"><button class="btn ghost" data-cancel>Cancel booking</button>${link}</div>`;
+  else if(a.s==='past')body=`<p>This performance has already taken place.</p><div class="dlg-a">${link}</div>`;
+  else if(a.s==='free')body=`<p>Entry is free for everyone. Check the venue page in case seats need to be reserved.</p><div class="dlg-a">${link}</div>`;
+  else{
+    const off=saving(e,a.p);
+    body=`<div class="opt"><div class="opt-h"><span>Public ticket</span></div><p class="opt-p">${esc(pubLong(e))}</p><p>${esc(e.lo==null?'The public price for this date isn\u2019t listed here yet. The venue\u2019s own page has it.':SRC[e.src]||'')}</p><div class="dlg-a"><a class="btn ghost sm" href="${url}" target="_blank" rel="noopener">Buy on the venue site ↗</a></div></div>`
+      +`<div class="opt u"><div class="opt-h"><span>Under 30, with the card</span>${off?`<span class="off">${esc(off)}</span>`:''}</div><p class="opt-p">€${a.p}${a.s==='last'?' <small class="lm">last minute</small>':''}</p><p>The best seat still free in the categories the venue releases. One ticket per card.</p><label class="chk"><input type="checkbox" id="u30ok"${u30ok?' checked':''}> I am under 30 and will show a photo ID at the door</label><div class="dlg-a"><button class="btn" data-book${u30ok?'':' disabled'}>Book for €${a.p}</button></div><p class="fine">Demo booking: no real ticket is issued and nothing is paid.</p></div>`;
+  }
+  const where=[V.n,e.st].filter((x,i,r)=>x&&r.indexOf(x)===i).join(', ');
+  $('#dlg-c').innerHTML=`<div class="dlg-h"><p>${esc(GEN[e.g])} · ${esc(V.n)}</p><h3 id="dlg-t">${esc(e.ti)}</h3>${e.de?`<p>${esc(e.de)}</p>`:''}</div><div class="dlg-b"><dl class="facts"><div><dt>When</dt><dd>${esc(fDay.format(pd(e.d)))}${e.t?', '+esc(e.t):''}</dd></div><div><dt>Where</dt><dd>${esc(where)}</dd></div></dl>${body}</div>`;
+  dlg.dataset.k=e.k;
+  if(!dlg.open)dlg.showModal();
+}
+function toggleSave(k){
+  if(saved.has(k))saved.delete(k);else saved.add(k);
+  store.set('cm.saved',[...saved]);render();
+}
+dlg.addEventListener('click',ev=>{
+  if(ev.target===dlg){dlg.close();return}
+  const e=K.get(dlg.dataset.k);if(!e)return;
+  if(ev.target.closest('[data-book]')){if(!u30ok)return;if(!tickets.includes(e.k))tickets.push(e.k);store.set('cm.tickets',tickets);openEv(e);render();phone()}
+  else if(ev.target.closest('[data-cancel]')){tickets=tickets.filter(x=>x!==e.k);store.set('cm.tickets',tickets);openEv(e);render();phone()}
+});
+dlg.addEventListener('change',ev=>{
+  if(ev.target.id!=='u30ok')return;
+  u30ok=ev.target.checked;store.set('cm.u30ok',u30ok);
+  const b=dlg.querySelector('[data-book]');if(b)b.disabled=!u30ok;
+});
+$('#dlg-x').addEventListener('click',()=>dlg.close());
+document.addEventListener('click',ev=>{
+  const t=ev.target;let x;
+  if(t.closest('dialog'))return;
+  if((x=t.closest('[data-open]'))){const e=K.get(x.dataset.open);if(e)openEv(e);return}
+  if((x=t.closest('[data-save]'))){toggleSave(x.dataset.save);return}
+  if((x=t.closest('[data-view]'))){S.view=x.dataset.view;S.limit=60;S.month='';render();if(S.view==='day')$('#day').focus();return}
+  if((x=t.closest('[data-g]'))){S.genre=x.dataset.g;S.limit=60;render();return}
+  if((x=t.closest('[data-m]'))){S.month=x.dataset.m;S.limit=60;render();return}
+  if((x=t.closest('[data-p]'))){ptab=x.dataset.p;phone();return}
+  if((x=t.closest('[data-venue]'))){Object.assign(S,{venue:x.dataset.venue,view:'all',month:'',genre:'all',q:'',saved:false,limit:60});render();$('#programme').scrollIntoView();return}
+  if(t.closest('#savedOnly')){S.saved=!S.saved;S.limit=60;render();return}
+  if(t.closest('#more')){S.limit+=60;render();return}
+  if(t.closest('#reset')){Object.assign(S,{genre:'all',venue:'all',q:'',saved:false,month:'',limit:60});render()}
+});
+let qt;
+$('#q').addEventListener('input',ev=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=ev.target.value;S.limit=60;render()},160)});
+$('#venue').addEventListener('change',ev=>{S.venue=ev.target.value;S.limit=60;render()});
+$('#day').addEventListener('change',ev=>{const v=ev.target.value;if(v){S.day=v<FROM?FROM:v>TO?TO:v;S.view='day';S.limit=60;render()}});
+$('#venue').insertAdjacentHTML('beforeend',Object.entries(VENUES).sort((a,b)=>a[1].n.localeCompare(b[1].n,'de')).map(([id,V])=>`<option value="${id}">${esc(V.n)}</option>`).join(''));
+$('#clock').textContent=pad(Math.floor(NOWM/60))+':'+pad(NOWM%60);
+addEventListener('claude:export',ev=>ev.detail.setRows('#list',list().map(e=>{const a=avail(e);return{Date:e.d,Time:e.t||'tba',Title:e.ti,Details:e.de,Venue:VENUES[e.v].n,Stage:e.st,Genre:GEN[e.g],'Public price':e.hi===0?'free':pubLong(e),'Public price source':e.lo==null?'':{s:'this performance',p:'same production',l:'venue price list'}[e.src]||'','Under-30 price':'€'+a.p,'Under-30 saving':saving(e,a.p),'Venue page':e.u||VENUES[e.v].s,Saved:saved.has(e.k)?'yes':''}})));
+async function load(){
+  const st=$('#status');
+  try{
+    let data=Array.isArray(window.CM_EVENTS)?window.CM_EVENTS:null;
+    if(!data){
+    const r=await fetch('events.json');if(!r.ok)throw new Error('HTTP '+r.status);
+    let txt='';
+    if(r.body&&r.body.getReader){
+      const rd=r.body.getReader(),dec=new TextDecoder();let n=0;
+      for(;;){const{done,value}=await rd.read();if(done)break;n+=value.length;txt+=dec.decode(value,{stream:true});st.textContent=`Loading the programme… ${Math.round(n/1024)} KB`}
+      txt+=dec.decode();
+    }else txt=await r.text();
+    data=JSON.parse(txt);
+    }
+    EV=data.filter(e=>Array.isArray(e)&&VENUES[e[7]]&&GEN[e[5]]).map(e=>({d:String(e[0]),t:/^\d\d:\d\d$/.test(e[1])?e[1]:'',ti:String(e[2]),de:String(e[3]||''),st:String(e[4]||''),g:e[5],u:/^https:\/\//.test(e[6])?e[6]:'',v:e[7],lo:typeof e[8]==='number'?e[8]:null,hi:typeof e[9]==='number'&&typeof e[8]==='number'?e[9]:null,src:['s','p','l'].includes(e[10])?e[10]:'',k:[e[7],e[0],e[1],e[2]].join('|')}));
+    EV.forEach(e=>{e.s=norm([e.ti,e.de,e.st,VENUES[e.v].n,GEN[e.g]].join(' '));K.set(e.k,e)});
+    st.hidden=true;
+    $('#st-n').textContent=EV.length.toLocaleString('en-GB');
+    const med=a=>{const b=a.filter(x=>x!=null).sort((x,y)=>x-y);return b.length?b[Math.floor(b.length/2)]:null};
+    const sv=med(EV.filter(e=>e.d>=T0&&e.hi!==0).map(e=>pct(e,u30(e))||null));if(sv)$('#st-off').textContent=sv+'%';
+    document.querySelectorAll('[data-pp]').forEach(td=>{const gs=td.dataset.pp.split(' '),r=EV.filter(e=>gs.includes(e.g)&&e.lo!=null&&e.hi!=null&&e.hi>e.lo);const lo=med(r.map(e=>e.lo)),hi=med(r.map(e=>e.hi));td.textContent=lo!=null?eur(Math.round(lo))+' to '+eur(Math.round(hi)):'Varies'});
+    document.querySelectorAll('.cmp[data-grp]').forEach(c=>{
+      const gs=c.dataset.grp.split(' '),up=EV.filter(e=>gs.includes(e.g)&&e.d>=T0&&e.hi!==0);
+      const x=med(up.map(e=>pct(e,u30(e))||null)),off=c.querySelector('[data-off]');
+      if(x){off.textContent='Typically '+x+'% off';off.hidden=false}
+      const ex=up.filter(e=>e.src==='s'&&e.hi!=null&&e.d<=add(T0,60)&&avail(e).s==='open').sort((a,b)=>b.hi-a.hi||(a.d<b.d?-1:1))[0],bt=c.querySelector('[data-ex]');
+      if(ex){bt.dataset.open=ex.k;bt.innerHTML=`<small>For example, ${esc(fShort.format(pd(ex.d)))} at ${esc(VENUES[ex.v].n)}</small><b>${esc(ex.ti)}</b><span>Public up to ${eur(ex.hi)} · under 30 <em>${eur(u30(ex))}</em></span>`;bt.setAttribute('aria-label',`${ex.ti}, ${fShort.format(pd(ex.d))}: public up to ${eur(ex.hi)}, under 30 ${eur(u30(ex))}. Open the booking`);bt.hidden=false}
+    });
+    venues();render();phone();devices();
+  }catch(err){st.textContent='The programme could not be loaded. Reload the page to try again.'}
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);
+const start=d=>{if(d&&typeof d==='object'&&typeof d.view==='string')S={...S,...d,limit:Math.max(60,+d.limit||60)};load()};
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
